@@ -428,7 +428,7 @@ function App() {
 
           <div className="cases-viewport" ref={casesViewportRef}>
             <div className="cases-track" ref={casesTrackRef}>
-              <div className="cases-slide">
+              <div className="cases-slide cases-slide-deal">
                 <div className="deal" data-reveal>
                   {!reduced && (
                     <BorderBeam
@@ -511,10 +511,10 @@ function App() {
                 </div>
               </div>
 
-              {caseCards.map((card, index) => (
-                <div className="cases-slide" key={card.no}>
+              {caseCards.map((card) => (
+                <div className="cases-slide cases-slide-case" key={card.no}>
                   <SpotlightCard
-                    className={`case-card${index === 0 ? ' case-card-featured' : ''}`}
+                    className="case-card"
                     theme="dark"
                     spotlightColor="#4D6BFF"
                     intensity={0.16}
@@ -533,6 +533,11 @@ function App() {
                     </div>
                     <h3>{card.title}</h3>
                     <p>{card.text}</p>
+                    <ul className="case-facts">
+                      {card.facts.map((fact) => (
+                        <li key={fact}>{fact}</li>
+                      ))}
+                    </ul>
                     <p className="case-result">
                       <span className="big">{card.result}</span>
                       <span className="cap">{card.caption}</span>
