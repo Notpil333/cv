@@ -4,7 +4,6 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLenis } from 'lenis/react'
 import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react'
-import { BorderBeam } from '@/components/ui/border-beam'
 import { Marquee } from '@/components/ui/marquee'
 import { NumberTicker } from '@/components/ui/number-ticker'
 import SplitText from '@/components/SplitText'
@@ -13,7 +12,6 @@ import LiquidChrome from '@/components/LiquidChrome'
 import {
   caseCards,
   contacts,
-  flows,
   jobs,
   links,
   nav,
@@ -81,12 +79,8 @@ function App() {
   const reduced = usePrefersReducedMotion()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [flow, setFlow] = useState<keyof typeof flows>('asis')
   const mainRef = useRef<HTMLElement>(null)
   const progressRef = useRef<HTMLSpanElement>(null)
-  const casesSectionRef = useRef<HTMLElement>(null)
-  const casesViewportRef = useRef<HTMLDivElement>(null)
-  const casesTrackRef = useRef<HTMLDivElement>(null)
 
   useLenis(() => {
     ScrollTrigger.update()
@@ -120,45 +114,6 @@ function App() {
     })
 
     return () => trigger.kill()
-  }, [])
-
-  useEffect(() => {
-    const section = casesSectionRef.current
-    const viewport = casesViewportRef.current
-    const track = casesTrackRef.current
-    if (!section || !viewport || !track) return
-
-    const mm = gsap.matchMedia()
-
-    mm.add(
-      '(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)',
-      () => {
-        const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth)
-        const pinDistance = () => Math.ceil(distance() / 4) * 4
-        if (distance() <= 0) return
-
-        const tween = gsap.to(track, {
-          x: () => -distance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: () => `+=${pinDistance()}`,
-            pin: true,
-            scrub: true,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        })
-
-        return () => {
-          tween.scrollTrigger?.kill()
-          tween.kill()
-        }
-      },
-    )
-
-    return () => mm.revert()
   }, [])
 
   useEffect(() => {
@@ -209,11 +164,6 @@ function App() {
     },
     { scope: mainRef, dependencies: [reduced], revertOnUpdate: true },
   )
-
-  const processHint =
-    flow === 'tobe'
-      ? 'Так процесс выглядит после внедрения'
-      : 'Нажми TO-BE — покажу, что изменилось'
 
   return (
     <>
@@ -418,132 +368,46 @@ function App() {
           </div>
         </section>
 
-        <section className="section cases-pin" id="cases" ref={casesSectionRef}>
+        <section className="section cases-sec" id="cases">
           <div className="wrap">
             <div className="sec-head" data-reveal>
               <p className="kicker">03 / Кейсы</p>
               <h2 className="sec-title">Проекты с эффектом в деньгах и сроках</h2>
             </div>
-          </div>
 
-          <div className="cases-viewport" ref={casesViewportRef}>
-            <div className="cases-track" ref={casesTrackRef}>
-              <div className="cases-slide cases-slide-deal">
-                <div className="deal" data-reveal>
-                  {!reduced && (
-                    <BorderBeam
-                      size={140}
-                      duration={8}
-                      colorFrom="#4D6BFF"
-                      colorTo="#F6F4EF"
-                      borderWidth={1}
-                    />
-                  )}
-                  <div className="deal-head">
-                    <div>
-                      <p className="kicker small">
-                        CASE / 02 <span className="sep">—</span> Процесс
-                      </p>
-                      <h3 className="deal-title">
-                        Перепроектирование процесса реализации оборудования
-                      </h3>
-                      <p className="deal-desc">
-                        AS-IS / TO-BE-моделирование, фиксация ролей и зон ответственности,
-                        согласование и внедрение обновлённого процесса.
-                      </p>
-                    </div>
-                    <div className="deal-ctrl">
-                      <div className="tabs" role="group" aria-label="Версия процесса">
-                        <button
-                          className="tab"
-                          type="button"
-                          data-flow="asis"
-                          aria-pressed={flow === 'asis'}
-                          aria-controls="flow-asis"
-                          onClick={() => setFlow('asis')}
-                        >
-                          AS-IS
-                        </button>
-                        <button
-                          className="tab"
-                          type="button"
-                          data-flow="tobe"
-                          aria-pressed={flow === 'tobe'}
-                          aria-controls="flow-tobe"
-                          onClick={() => setFlow('tobe')}
-                        >
-                          TO-BE
-                        </button>
-                      </div>
-                      <p className="hint" id="deal-hint">
-                        {processHint}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flow" id={`flow-${flow}`} data-flow={flow} key={flow}>
-                    {flows[flow].map((step) => (
-                      <div className="step" key={step.no}>
-                        <p className="step-no">{step.no}</p>
-                        <p className="step-title">{step.title}</p>
-                        <p className="step-note">{step.note}</p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="deal-foot">
-                    <div className="deal-metrics">
-                      <div className="deal-metric">
-                        <b>+7,5%</b>
-                        <span>прибыль после внедрения</span>
-                      </div>
-                      <div className="deal-metric">
-                        <b>−25%</b>
-                        <span>срок закупочной процедуры</span>
-                      </div>
-                    </div>
-                    <ul className="tags">
-                      <li>AS-IS → TO-BE</li>
-                      <li>РОЛИ</li>
-                      <li>РЕГЛАМЕНТ</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
+            <div className="cases-grid">
               {caseCards.map((card) => (
-                <div className="cases-slide cases-slide-case" key={card.no}>
-                  <SpotlightCard
-                    className="case-card"
-                    theme="dark"
-                    spotlightColor="#4D6BFF"
-                    intensity={0.16}
-                    borderGlow={0.45}
-                    spotlightSize={340}
-                    grain={0.12}
-                    style={spotlightCardStyle}
-                  >
-                    <div className="case-top">
-                      <p className="kicker small">{card.no}</p>
-                      <ul className="tags">
-                        {card.tags.map((tag) => (
-                          <li key={tag}>{tag}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <h3>{card.title}</h3>
-                    <p>{card.text}</p>
-                    <ul className="case-facts">
-                      {card.facts.map((fact) => (
-                        <li key={fact}>{fact}</li>
+                <SpotlightCard
+                  key={card.no}
+                  className="case-card"
+                  theme="dark"
+                  spotlightColor="#4D6BFF"
+                  intensity={0.16}
+                  borderGlow={0.45}
+                  spotlightSize={340}
+                  grain={0.12}
+                  style={spotlightCardStyle}
+                >
+                  <div className="case-top">
+                    <p className="kicker small">{card.no}</p>
+                    <ul className="tags">
+                      {card.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
                       ))}
                     </ul>
-                    <p className="case-result">
-                      <span className="big">{card.result}</span>
-                      <span className="cap">{card.caption}</span>
-                    </p>
-                  </SpotlightCard>
-                </div>
+                  </div>
+                  <h3>{card.title}</h3>
+                  <p>{card.text}</p>
+                  <ul className="case-facts">
+                    {card.facts.map((fact) => (
+                      <li key={fact}>{fact}</li>
+                    ))}
+                  </ul>
+                  <p className="case-result">
+                    <span className="big">{card.result}</span>
+                    <span className="cap">{card.caption}</span>
+                  </p>
+                </SpotlightCard>
               ))}
             </div>
           </div>
