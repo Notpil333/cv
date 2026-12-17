@@ -3,9 +3,9 @@ import react from '@vitejs/plugin-react'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 
-// GitHub Pages project site: served from /stanislav-eliseev-portfolio-v2/ in production.
+// GitHub Pages project site: served from /cv/ in production.
 export default defineConfig(({ mode }) => ({
-  base: mode === 'production' ? '/stanislav-eliseev-portfolio-v2/' : '/',
+  base: mode === 'production' ? '/cv/' : '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

@@ -1,6 +1,6 @@
 # Станислав Елисеев — визитка старшего менеджера по тендерной работе
 
-Живая версия: <https://notpil333.github.io/stanislav-eliseev-portfolio-v2/>
+Живая версия: <https://notpil333.github.io/cv/>
 
 ## Стек
 
@@ -51,7 +51,7 @@ pnpm build:single
 
 Результат появится в `app/dist-single/index.html`. JS и CSS встраиваются внутрь файла; шрифты по-прежнему подгружаются с Google Fonts.
 
-`base` для GitHub Pages задан в `app/vite.config.ts` как `/stanislav-eliseev-portfolio-v2/`. Если появится собственный домен или сайт переедет в другой путь, поменяй `base`.
+`base` для GitHub Pages задан в `app/vite.config.ts` как `/cv/`. Если появится собственный домен или сайт переедет в другой путь, поменяй `base`.
 
 ## Контент
 
