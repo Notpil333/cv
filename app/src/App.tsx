@@ -230,7 +230,7 @@ function App() {
             </span>
             <span className="brand-text">
               <b>Елисеев</b>
-              <small>Закупки · Москва</small>
+              <small>Тендеры · Москва</small>
             </span>
           </a>
           <nav
@@ -389,7 +389,7 @@ function App() {
                       </span>
                     )}
                     <StatNumber value={stat.value} reduced={reduced} />
-                    <sup>{stat.suffix}</sup>
+                    {stat.suffix && <sup>{stat.suffix}</sup>}
                   </p>
                   <p className="stat-cap">{stat.caption}</p>
                 </div>
@@ -503,9 +503,9 @@ function App() {
                       </div>
                     </div>
                     <ul className="tags">
-                      <li>AS-IS / TO-BE</li>
-                      <li>BPMN</li>
-                      <li>MIRO</li>
+                      <li>AS-IS → TO-BE</li>
+                      <li>РОЛИ</li>
+                      <li>РЕГЛАМЕНТ</li>
                     </ul>
                   </div>
                 </div>
@@ -547,7 +547,7 @@ function App() {
         <section className="section exp-sec" id="experience">
           <div className="wrap">
             <div className="sec-head" data-reveal>
-              <p className="kicker">04 / Опыт</p>
+              <p className="kicker">04 / Опыт · 2 года 9 месяцев</p>
               <h2 className="sec-title">Карьерная траектория</h2>
             </div>
             <div className="jobs">
@@ -668,7 +668,7 @@ function App() {
       <footer className="foot">
         <div className="wrap foot-in">
           <span>© 2026 Станислав Елисеев</span>
-          <span>Менеджер по закупкам · Москва</span>
+          <span>Старший менеджер по тендерной работе · Москва</span>
           <a href="#top">
             Наверх <ArrowUp className="arr" aria-hidden="true" />
           </a>
